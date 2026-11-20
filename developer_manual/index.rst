@@ -23,6 +23,8 @@ Start here
   request.
 - :doc:`dependency-updates` — maintain vendored Composer libraries and the
   3rdparty submodule across repositories.
+- :doc:`community-governance` — review the proposed community roles and
+  promotion policy.
 - :doc:`getting-started/tests` — choose and run the appropriate validation.
 - :doc:`api/index` — work with the public API.
 - :doc:`integration/index` — choose an integration architecture for an existing system.
@@ -56,6 +58,7 @@ For professional services or partnerships,
    getting-started/index
    development-workflow
    dependency-updates
+   community-governance
    api/index
    integration/index
    webhooks/index
