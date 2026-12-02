@@ -58,6 +58,27 @@ Validate screen
 * 1 - Upload: in this option you can upload a file to the system. The file must be in .pdf format and contain the data to be processed.
 * 2 - From UUID: this option allows you to upload a file from a URL.
 
+Settings screens
+----------------
+
+The **Settings** entry at the bottom of the left sidebar opens your personal LibreSign settings.
+
+.. _my_certificates_screen:
+
+My certificates screen
+^^^^^^^^^^^^^^^^^^^^^^
+.. figure:: images/my_certificates_screen.png
+    :alt: Screen My certificates.
+
+The **My certificates** page is where you manage the certificate used to sign your documents. It is available to every signed-in user, directly below **Account** in the settings navigation.
+
+* **Upload certificate**: upload a certificate you already have, for example an e-CPF or an e-CNPJ.
+* **Create certificate**: generate a certificate managed by LibreSign, for users who do not have a personal digital certificate.
+* When you already have a certificate, this page also lets you read its details, change its password or delete it.
+
+.. note::
+    These controls used to live in **Settings** :guilabel:`Account`. They now have their own page; **Account** still shows your profile picture, contact details, signature and documents.
+
 
 Sign files
 --------------
