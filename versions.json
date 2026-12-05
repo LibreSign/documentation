@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "application_repository": "LibreSign/libresign",
+  "current_stable": "15",
+  "versions": [
+    {
+      "slug": "main",
+      "branch": "main",
+      "app_commit": "50a685d3146fe91d374f3218776f7b9fdefd8dc9",
+      "app_version": "16.0.0-dev.4",
+      "nextcloud_min": 36,
+      "nextcloud_max": 36,
+      "manifest_sha256": "ae473183ade8b1100263277c00d098085e1516057e5d68e85fcdcb4fd26533d3",
+      "openapi_sha256": "ee5de0b7db2fa8b4ab0f62461ea0b986729c7ccdc71a9e4e37f852538d8a3541",
+      "source_url": "https://github.com/LibreSign/libresign/blob/50a685d3146fe91d374f3218776f7b9fdefd8dc9/openapi.json",
+      "eol_date": null,
+      "status": "development",
+      "documentation_commit": "cbcf6fb9c8f29618998c6f9fe62f123eeb9de085"
+    },
+    {
+      "slug": "15",
+      "branch": "stable35",
+      "app_commit": "1da14a7cc32dc18eeb6061f3309deb055f367295",
+      "app_version": "15.0.12",
+      "nextcloud_min": 35,
+      "nextcloud_max": 35,
+      "manifest_sha256": "19de8235a82bedaded7721118df42401fbd970f2491f201a89a03fdccff4a26c",
+      "openapi_sha256": "e9bc9bc995d385ecc6f6a823b872733fa9a5d45bd3c2098e2b33d974d920bc1f",
+      "source_url": "https://github.com/LibreSign/libresign/blob/1da14a7cc32dc18eeb6061f3309deb055f367295/openapi.json",
+      "eol_date": null,
+      "status": "current",
+      "documentation_commit": "140b51e7e12fbea072859dff8f3387ce9cf49b08"
+    },
+    {
+      "slug": "14",
+      "branch": "stable34",
+      "app_commit": "10bdee8fb14f63a4cca75333ab7785583753f868",
+      "app_version": "14.2.9",
+      "nextcloud_min": 34,
+      "nextcloud_max": 34,
+      "manifest_sha256": "8f0c77167e3a922542cac9b16f5ee3f3b0ea2cec39a668fbd56a372a0201a909",
+      "openapi_sha256": "6b5fc8a1a3ac642250bff1263772a707005bb06c603534ba9c36184417ff8edb",
+      "source_url": "https://github.com/LibreSign/libresign/blob/10bdee8fb14f63a4cca75333ab7785583753f868/openapi.json",
+      "eol_date": null,
+      "status": "previous",
+      "documentation_commit": "59b1ac7c0c7b6a80d56d7c2d2904faa6c1eeae2d"
+    },
+    {
+      "slug": "13",
+      "branch": "stable33",
+      "app_commit": "1cc0ae4280baa3cc3272fa8c3ea0ac53027d88f5",
+      "app_version": "13.4.9",
+      "nextcloud_min": 33,
+      "nextcloud_max": 33,
+      "manifest_sha256": "d4bc521c738b5b00eff272db286799f1052792348379d11870c7b01c25fb8c93",
+      "openapi_sha256": "fc42c75fc3b02b3a6c4940a16feeedd680443eca51925677c7b1b1600ecfda2a",
+      "source_url": "https://github.com/LibreSign/libresign/blob/1cc0ae4280baa3cc3272fa8c3ea0ac53027d88f5/openapi.json",
+      "eol_date": null,
+      "status": "previous",
+      "documentation_commit": "38dc1de8ed8bd5abf0e5b21a40e84d0f3efd5a10"
+    }
+  ]
+}
