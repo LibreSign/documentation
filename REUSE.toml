@@ -3,8 +3,7 @@
 
 version = 1
 
-# First-party manuals, assets, and tooling without inline metadata use the
-# documentation license. Existing SPDX headers retain precedence.
+# Documentation assets and specific support files use the documentation license.
 [[annotations]]
 path = [
     ".docker/nginx/nginx.conf",
@@ -12,43 +11,34 @@ path = [
     ".docker/sphinx/scripts/entrypoint.sh",
     ".github/dependabot.yml",
     ".gitignore",
-    ".readthedocs.yaml",
     "CNAME",
     "Makefile",
-    "README.rst",
-    "_templates/*.html",
-    "admin_manual/*.py",
-    "admin_manual/*.rst",
     "admin_manual/images/*.png",
-    "assets/*.css",
-    "assets/*.js",
-    "conf.py",
-    "developer_manual/*.rst",
-    "developer_manual/**/*.inc",
-    "developer_manual/**/*.rst",
-    "developer_manual/conf.py",
     "developer_manual/images/*.png",
     "docker-compose.yml",
     "examples/external-email-signers/*.json",
     "examples/n8n/*.json",
     "images/logo.png",
-    "main/*.py",
-    "main/*.rst",
     "requirements.txt",
-    "style_guide.rst",
-    "tests/*.py",
-    "user_manual/*.py",
-    "user_manual/*.rst",
     "user_manual/images/*.png",
     "versioning/*.json",
-    "versioning/*.py",
 ]
 precedence = "closest"
 SPDX-FileCopyrightText = "LibreCode coop and contributors"
 SPDX-License-Identifier = "CC-BY-3.0"
 
+[[annotations]]
+path = "style_guide.rst"
+precedence = "closest"
+SPDX-FileCopyrightText = [
+    "Nextcloud GmbH and Nextcloud contributors",
+    "LibreCode coop and contributors",
+]
+SPDX-License-Identifier = "CC-BY-3.0"
+
 # These files match the published swagger-ui-dist 5.21.0 package. Its NOTICE
-# is kept beside the assets. Keep any metadata already embedded in the bundles.
+# is kept beside the assets. The declaration below covers Swagger UI itself;
+# third-party code embedded in these files keeps its own licenses.
 # https://www.npmjs.com/package/swagger-ui-dist/v/5.21.0
 [[annotations]]
 path = [

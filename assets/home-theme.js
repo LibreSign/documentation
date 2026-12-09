@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 LibreCode coop and contributors
+// SPDX-License-Identifier: CC-BY-3.0
+
 /* Keep the homepage theme in sync with sphinx_rtd_dark_mode manual pages.
  * Both use localStorage.theme with values "light" or "dark".
  * The internal Sphinx theme defaults to dark until the user chooses light.

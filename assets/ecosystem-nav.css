@@ -1,3 +1,8 @@
+/*
+ * SPDX-FileCopyrightText: 2026 LibreCode coop and contributors
+ * SPDX-License-Identifier: CC-BY-3.0
+ */
+
 /* One small navigation shared by the landing page and Sphinx manuals. */
 /* Both documentation entry points select layout by available header width,
    not by screen width (Sphinx has a permanent desktop sidebar). */
