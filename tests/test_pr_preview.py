@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 LibreCode coop and contributors
+# SPDX-License-Identifier: CC-BY-3.0
+
 """Preview links must point to the real development source, not a fake release."""
 
 import json

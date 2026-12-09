@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 LibreCode coop and contributors
+# SPDX-License-Identifier: CC-BY-3.0
+
 """Test branch isolation at the source-loader boundary, not per-page lists."""
 
 import tempfile

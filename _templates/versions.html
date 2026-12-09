@@ -1,3 +1,7 @@
+{#
+SPDX-FileCopyrightText: 2026 LibreCode coop and contributors
+SPDX-License-Identifier: CC-BY-3.0
+-#}
 {# Sphinx RTD theme includes versions.html outside the page body.
    The catalog lists development first, followed by stable releases. #}
 {% set active_stables = libresign_versions | rejectattr('slug', 'equalto', 'main') | rejectattr('status', 'equalto', 'eol') | list %}

@@ -1,3 +1,6 @@
+.. SPDX-FileCopyrightText: 2026 LibreCode coop and contributors
+.. SPDX-License-Identifier: CC-BY-3.0
+
 **Release:** LibreSign |LibreSignRelease|, Nextcloud |NextcloudRelease|.
 **Executable request template:** ``request-main.json``.
 This template is specific to the published application contract.

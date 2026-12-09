@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 LibreCode coop and contributors
+# SPDX-License-Identifier: CC-BY-3.0
+
 """Atomic Pages assembly: a version update cannot erase sibling versions."""
 from __future__ import annotations
 
