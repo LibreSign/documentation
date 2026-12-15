@@ -2,100 +2,99 @@
    SPDX-FileCopyrightText: 2026 LibreCode coop and contributors
    SPDX-License-Identifier: CC-BY-3.0
 
-External signing with CSC (experimental)
-========================================
+External signing with a signing service (experimental)
+======================================================
 
 .. warning::
 
-   External CSC signing currently supports **synthetic test laboratory
-   credentials only** in unreleased LibreSign development builds. It does
-   not sign with your personal certificate at a production provider or prove
-   your real-world identity. Your ordinary LibreSign signing methods are
-   unaffected.
+   External signing currently works only with the **synthetic CSC test
+   laboratory** of unreleased LibreSign development builds. The signing
+   service does not ask you to authorize the signature yourself, so the
+   signature does **not** prove your personal identity. Use it only for
+   testing. Your usual LibreSign signing methods are unaffected.
 
-When this method is available
+When this option is available
 -----------------------------
 
-An administrator must have enabled the LibreSign experimental feature,
-configured and enabled a matching CSC laboratory integration, and verified
-that its synthetic certificate is eligible. The option appears only for
-signers and requests the backend permits.
+The option appears in the signing screen, under **Choose how to sign this
+document**, only when all of the following are true:
 
-The initial experiment does not offer CSC signing for requests that require
-a visible PDF signature field, mandatory geolocation, or identification
-document approval. These workflows continue to use their supported
-LibreSign signing methods.
+* the administrator enabled the LibreSign experimental features and at
+  least one signing service the server can use;
+* the policy that allows external signing applies to the person who sent
+  the request;
+* you are signed in with the Nextcloud account bound to the request, and
+  the request lets you sign with a click;
+* the request does not place a visible signature in the PDF and does not
+  require your device location.
 
-Verify that you are the invited signer
+Signers who confirm their identity with a code (for example an emailed
+code, or a guest without a Nextcloud account) cannot use a signing service
+yet. Requests that use a signature password keep the usual LibreSign
+signature, because the signature password unlocks a certificate stored in
+LibreSign, not one held by a signing service.
+
+Choose the service and the certificate
 --------------------------------------
 
-Open the LibreSign signature-request link and review the document in the
-usual signing screen. Select **External signing (experimental)** when it
-appears.
+#. Open the document to sign and select **Use a certificate from a signing
+   service**.
+#. Read the warning. While it is shown, the signature is only good for
+   testing.
+#. If more than one signing service is offered, choose the one that holds
+   your certificate. If the service offers more than one certificate,
+   choose yours. A single option is selected for you.
+#. Check the certificate subject and its expiry date. **Technical
+   certificate details** shows the key type and the SHA-256 fingerprint.
+   No password, token or private key is shown or asked for.
+#. Select **Continue to sign**. LibreSign prepares the document for the
+   chosen certificate. Nothing is signed yet.
 
-* **Nextcloud account:** sign in with the account bound to this signature
-  request and choose the account verification method where offered.
-* **Guest without a Nextcloud account:** use the email address bound to the
-  invitation, request the usual LibreSign verification code, and enter that
-  code. The invitation link alone is not sufficient to discover remote
-  signing credentials.
+The signature format is chosen by the server, as in the usual LibreSign
+signature.
 
-The code is checked by LibreSign for the specific request; it is not a
-CSC provider credential or remote private-key consent.
-
-Select a synthetic credential and PDF format
---------------------------------------------
-
-After verification, choose an available CSC integration and one of its
-eligible **synthetic** certificates. Review the displayed certificate
-subject, expiry and SHA-256 fingerprint. LibreSign excludes certificates
-that do not satisfy the experiment's required certificate properties.
-
-Choose **PDF Basic** or **PAdES B-B** if offered for the selected
-certificate and document. The experimental laboratory uses SHA-256 with
-RSA PKCS#1 v1.5 signatures and RSA keys of at least 2,048 bits. Support
-is limited by existing PDF signatures and DocMDP permissions.
-
-Select **Prepare external signature**. Preparation binds the server-owned
-session to the authorized signer, current request, document revision and
-chosen synthetic certificate. It does not yet mean that the document was
-signed.
-
-Continue and check the status
------------------------------
-
-Select **Continue external signing** when offered. During the operation
-the interface can show preparation, required authorization, pending
-signature, signature received, publication in progress, completion,
-rejection, expiry, failure, or an **uncertain** result.
-
-The document is complete only after LibreSign has verified and published
-the signed PDF to the original request. A server error or a browser refresh
-is **not** proof of signature failure.
-
-Use **Check signing status** to read the existing session. Returning to the
-page or using another browser request requires fresh signer verification.
-LibreSign must not submit the remote private-key operation a second time
-when a previous attempt may already have reached the provider.
-
-If the result is uncertain
---------------------------
-
-An uncertain status means the provider *may already have signed* even if
-LibreSign did not receive the HTTP response. **Do not start a new attempt,
-request a second certificate operation, or assume that an expired browser
-session allows resubmission.** Contact the administrator and provide the
-request reference without sharing your verification code. The administrator
-must reconcile the remote result and the server-owned session.
-
-If the option is unavailable
+Sign and follow the progress
 ----------------------------
 
-The experimental feature may be switched off, your request may be ineligible,
-or no eligible synthetic provider or certificate may exist. Do not try
-other people's credential identifiers or change the request address; the
-server checks the authorized signer independently. Use one of the standard
-methods offered for your document or contact the administrator.
+Select **Sign this document**. LibreSign sends the prepared document to the
+signing service once and shows the progress:
 
-For administration, laboratory prerequisites and further troubleshooting,
-see the `administrator CSC guide <../admin_manual/csc.html>`_.
+* **Ready for you to sign**: the document is prepared and was not sent yet.
+* **Your signature is being processed**: the signing service has the
+  document. Check the status later; do not start another signature.
+* **Waiting for your approval** or **Waiting for an action at your signing
+  service**: finish the step the service asks for, then check the status.
+  The laboratory never asks for one.
+* **Document signed successfully**: the signed PDF was saved to the request
+  and LibreSign opens its validation page.
+* **Signature was not approved** or **Your signing session expired**:
+  nothing was signed. Select **Start another attempt**.
+* **Could not complete the signature**: contact the person who sent the
+  document.
+
+Select **Check status** at any time to read the current state again. It
+never signs. Leaving the page, reloading it or losing the connection does
+not cancel or repeat the signature: when you come back, LibreSign shows the
+same signature. Once the document was sent to the signing service, the usual
+LibreSign signature stays unavailable until that signature is resolved.
+
+If the result could not be confirmed
+------------------------------------
+
+**We could not confirm the result** means that the signing service may
+already have signed even though LibreSign did not receive its answer. Do not
+try to sign the document again; LibreSign will not send it a second time.
+Select **Check status** later, or contact the person who sent the document
+or your administrator, who can resolve the signature on the server.
+
+If the option does not appear
+-----------------------------
+
+The experimental features may be off, the request may not meet the
+conditions above, or no signing service is available for it. Use the usual
+LibreSign signature or contact the person who sent the document. Changing
+the page or the request address does not help: the server decides which
+services and certificates you may use.
+
+For administration and troubleshooting, see the
+`administrator CSC guide <../admin_manual/csc.html>`_.

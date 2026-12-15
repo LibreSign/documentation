@@ -51,9 +51,11 @@ Prerequisites
   Review changes to these global security settings with the Nextcloud
   operator; do not weaken them for CSC.
 * Obtain the synthetic certificate fingerprint from the controlled test
-  laboratory by a separate trusted channel. It must be lowercase hexadecimal
-  SHA-256 (64 characters), not a subject name or an identifier entered by
-  the signer.
+  laboratory by a separate trusted channel. It is the SHA-256 of the
+  certificate as 64 hexadecimal digits; the format printed by
+  ``openssl x509 -noout -fingerprint -sha256`` (uppercase, separated by
+  colons) is also accepted. It is never a subject name or an identifier
+  entered by the signer.
 
 The internal loopback HTTP CSC fixture is intended for automated tests
 only. It is not an operator-configurable replacement for the HTTPS endpoint
@@ -81,7 +83,7 @@ certificate pin in the Nextcloud system configuration:
 
    // Example entries in Nextcloud config/config.php; replace both values.
    'libresign_csc_synthetic_lab_url' => 'https://csc-lab.example.org/csc',
-   'libresign_csc_synthetic_lab_certificate_sha256' => 'replace-with-64-lowercase-hex-digits',
+   'libresign_csc_synthetic_lab_certificate_sha256' => 'replace-with-the-64-hex-digit-sha256',
 
 The examples above are **placeholders**, not usable credentials or a
 trusted laboratory. They deliberately do not name a production signing
@@ -105,12 +107,11 @@ optional secret. An instance with any configured secret is **not eligible
 for synthetic personal signing**.
 
 Editing, enabling, disabling, and deleting instances use revision checks.
-An HTTP 409 conflict can mean that another administrator changed the
-instance, or that a signing session is still unresolved. In particular,
-an uncertain private-key submission must retain the pinned integration
-configuration for reconciliation. Do not delete or rotate an instance to
-"clear" an uncertain signing result. Re-read the current instance and
-investigate the unresolved session before another administrative operation.
+An HTTP 409 conflict means that another administrator changed the instance;
+re-read it and apply the change again. An unresolved signing session does
+not block the instance: it blocks only its own signature request. Deleting
+or rotating an instance does not "clear" an uncertain signing result; use
+the reconciliation command described below.
 
 A deleted instance is tombstoned for audit; its endpoint configuration and
 encrypted secrets are erased. Deleting an integration is not a way to
@@ -125,7 +126,14 @@ a currently valid X.509 certificate with an **RSA public key of at least
 2,048 bits**, compatible key usage, **SHA-256**, and
 **RSA PKCS#1 v1.5** signing. The tested PDF output profiles are
 **PDF Basic** (``pdf-basic``) and **PAdES Baseline B-B**
-(``pades-baseline-b``), subject to source PDF/DocMDP restrictions.
+(``pades-baseline-b``), subject to source PDF/DocMDP restrictions. The
+server chooses the profile, as for the usual LibreSign signature; the signer
+does not choose a format.
+
+The external signature does not yet add visible signature stamps, the
+signature timestamp (TSA) or DocMDP certification. For that reason, signers
+with a visible signature element or a required device location are not
+offered external signing, and the server refuses it for them.
 
 These constraints are the *implemented laboratory subset*, not a statement
 of full CSC conformance, trust-chain validation, long-term validation,
@@ -153,12 +161,34 @@ and publish the result to the original request at most once before showing
 success. An uncertain result requires operator/provider reconciliation,
 not a "retry" of the private-key operation.
 
+Inspect and resolve sessions with ``occ``:
+
+.. code-block:: console
+
+   # List unresolved submissions and closed ones still holding their signer
+   ./occ libresign:external-signing:reconcile
+   # Inspect one session and print its current revision
+   ./occ libresign:external-signing:reconcile <session-id>
+   # Close it at that revision; the signature is never submitted again
+   ./occ libresign:external-signing:reconcile <session-id> --abandon=<revision>
+   # Let the signer of a closed submission start a new external signature
+   ./occ libresign:external-signing:reconcile <session-id> --release-signer=<revision>
+
+Confirm with the provider that nothing was signed before releasing the
+signer. Expired preparations and sessions of deleted requests are cleaned up
+by a background job.
+
 Troubleshooting and validation
 ------------------------------
 
-* **No CSC option:** check the global feature gate, driver availability,
+* **No CSC option:** check the global feature gate, the external signing
+  policy of the person who sent the request, driver availability,
   integration enabled state, exact operator pin and empty synthetic secret
-  set. Traditional LibreSign methods should remain available.
+  set. An enabled CSC integration that cannot be offered leaves the warning
+  ``CSC integration cannot be offered to signers`` with its reason in the
+  Nextcloud log. The signer must be signed in with the account bound to the
+  request and sign with a click, without a visible signature element or a
+  required device location. Traditional LibreSign methods remain available.
 * **No eligible certificate:** check expiry, RSA key size, signing key
   usage, fingerprint pin and laboratory discovery response. Do not
   loosen the certificate checks simply to make the credential appear.
