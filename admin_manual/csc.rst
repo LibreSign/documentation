@@ -131,8 +131,9 @@ server chooses the profile, as for the usual LibreSign signature; the signer
 does not choose a format.
 
 The external signature does not yet add visible signature stamps, the
-signature timestamp (TSA) or DocMDP certification. For that reason, signers
-with a visible signature element or a required device location are not
+signature timestamp (TSA) or DocMDP certification, and it cannot publish
+envelopes. For that reason, signers with a visible signature element or a
+required device location, and envelopes or documents inside one, are not
 offered external signing, and the server refuses it for them.
 
 These constraints are the *implemented laboratory subset*, not a statement
@@ -187,8 +188,8 @@ Troubleshooting and validation
   set. An enabled CSC integration that cannot be offered leaves the warning
   ``CSC integration cannot be offered to signers`` with its reason in the
   Nextcloud log. The signer must be signed in with the account bound to the
-  request and sign with a click, without a visible signature element or a
-  required device location. Traditional LibreSign methods remain available.
+  request and sign with a click, without a visible signature element, a
+  required device location or an envelope. Traditional LibreSign methods remain available.
 * **No eligible certificate:** check expiry, RSA key size, signing key
   usage, fingerprint pin and laboratory discovery response. Do not
   loosen the certificate checks simply to make the credential appear.

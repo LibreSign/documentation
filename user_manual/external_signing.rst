@@ -25,8 +25,8 @@ document**, only when all of the following are true:
   the request;
 * you are signed in with the Nextcloud account bound to the request, and
   the request lets you sign with a click;
-* the request does not place a visible signature in the PDF and does not
-  require your device location.
+* the request does not place a visible signature in the PDF, does not
+  require your device location and is not part of an envelope.
 
 Signers who confirm their identity with a code (for example an emailed
 code, or a guest without a Nextcloud account) cannot use a signing service
@@ -37,8 +37,8 @@ LibreSign, not one held by a signing service.
 Choose the service and the certificate
 --------------------------------------
 
-#. Open the document to sign and select **Use a certificate from a signing
-   service**.
+#. Open the document to sign, for example from the link in the email you
+   received, and select **Use a certificate from a signing service**.
 #. Read the warning. While it is shown, the signature is only good for
    testing.
 #. If more than one signing service is offered, choose the one that holds
