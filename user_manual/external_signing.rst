@@ -23,16 +23,38 @@ document**, only when all of the following are true:
   least one signing service the server can use;
 * the policy that allows external signing applies to the person who sent
   the request;
-* you are signed in with the Nextcloud account bound to the request, and
-  the request lets you sign with a click;
+* either you are signed in with the Nextcloud account bound to the request
+  and the request lets you sign with a click, or you confirm your identity
+  with a code (sent by email or by a message to your phone), which includes
+  guests without a Nextcloud account;
 * the request does not place a visible signature in the PDF, does not
   require your device location and is not part of an envelope.
 
-Signers who confirm their identity with a code (for example an emailed
-code, or a guest without a Nextcloud account) cannot use a signing service
-yet. Requests that use a signature password keep the usual LibreSign
-signature, because the signature password unlocks a certificate stored in
-LibreSign, not one held by a signing service.
+Requests that use a signature password keep the usual LibreSign signature,
+because the signature password unlocks a certificate stored in LibreSign,
+not one held by a signing service.
+
+Confirm your identity with a code
+---------------------------------
+
+If you confirm your identity with a code, LibreSign asks for it after you
+select **Use a certificate from a signing service** and before it contacts
+the signing service:
+
+#. Select **Confirm your identity**.
+#. Request the code, as in the usual LibreSign signature, and type the code
+   you received. Select **Validate code**.
+#. LibreSign then lists the signing services and certificates you may use.
+
+The code only confirms to LibreSign that you are the signer. It does not
+authorize the signing service to sign for you, and it is never placed in the
+page address.
+
+If LibreSign shows **This code is not valid. Confirm your identity again.**,
+the code was mistyped or a newer code replaced it. Select **Confirm your
+identity** and type the latest code you received; **Request new code** sends
+a new one and makes the previous code invalid. Several wrong codes in a row
+make the server wait longer before it accepts another attempt.
 
 Choose the service and the certificate
 --------------------------------------
@@ -77,6 +99,12 @@ never signs. Leaving the page, reloading it or losing the connection does
 not cancel or repeat the signature: when you come back, LibreSign shows the
 same signature. Once the document was sent to the signing service, the usual
 LibreSign signature stays unavailable until that signature is resolved.
+
+If you confirm your identity with a code, LibreSign does not keep it after
+you leave or reload the page. When you come back to a signature that is
+still in progress, LibreSign shows **You have a signature in progress at a
+signing service. Confirm your identity to check its status.** Confirm your
+identity again, with the same code or a new one, to see the signature.
 
 If the result could not be confirmed
 ------------------------------------
