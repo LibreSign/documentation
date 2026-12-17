@@ -1,13 +1,14 @@
 .. SPDX-FileCopyrightText: 2026 LibreCode coop and contributors
 .. SPDX-License-Identifier: CC-BY-3.0
 
-Community governance and review policy (proposal)
-=================================================
+Community governance and review policy
+======================================
 
 .. note::
 
-   This proposal does not change current GitHub permissions or branch rules.
-   Verify active rules before relying on approvals for merges.
+   The branch rules described in `Review and merge`_ are active on the
+   default and stable branches of LibreSign's public repositories. They are
+   managed centrally in the organization's governance configuration.
 
 LibreSign welcomes contributions and reviews from people outside the GitHub
 organization. Employment at or membership in LibreCode coop is not required.
@@ -58,11 +59,10 @@ Anyone may comment on or review public pull requests, subject to GitHub's
 moderation settings. Reviews from people without write access are valuable
 but do not ordinarily satisfy required approval counts.
 
-The intended future branch policy requires two independent approvals, an
-eligible code-owner approval, resolved conversations, and applicable CI and
-DCO checks. Reviewers and maintainers may merge once every requirement passes,
-but neither receives a bypass. Do not activate the new approval threshold
-before enough active reviewers can meet it.
+Default and stable branches require two independent approvals, an eligible
+code-owner approval, resolved conversations, and applicable CI and DCO checks.
+Reviewers and maintainers may merge once every requirement passes, but neither
+receives a bypass.
 
 Substantive reviews consider behavior, security, regression tests,
 compatibility and documentation where appropriate. A bare LGTM does not
