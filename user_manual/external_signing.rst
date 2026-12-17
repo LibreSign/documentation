@@ -98,7 +98,11 @@ Select **Check status** at any time to read the current state again. It
 never signs. Leaving the page, reloading it or losing the connection does
 not cancel or repeat the signature: when you come back, LibreSign shows the
 same signature. Once the document was sent to the signing service, the usual
-LibreSign signature stays unavailable until that signature is resolved.
+LibreSign signature stays unavailable until that signature is resolved. The
+server enforces this too: if you try the usual signature from another tab or
+an old page, LibreSign refuses it with **An external signature of this
+document is still pending. Check its status before signing again.** and
+takes you back to the signature at the signing service.
 
 If you confirm your identity with a code, LibreSign does not keep it after
 you leave or reload the page. When you come back to a signature that is
