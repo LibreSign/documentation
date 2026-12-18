@@ -23,12 +23,25 @@ document**, only when all of the following are true:
   least one signing service the server can use;
 * the policy that allows external signing applies to the person who sent
   the request;
+* the person who sent the request chose **Let the signer choose one
+  method** or **Require a digital certificate from a signing service** for
+  you (see `Ask a signer to use a signing service`_);
 * either you are signed in with the Nextcloud account bound to the request
   and the request lets you sign with a click, or you confirm your identity
   with a code (sent by email or by a message to your phone), which includes
   guests without a Nextcloud account;
 * the request does not place a visible signature in the PDF, does not
   require your device location and is not part of an envelope.
+
+If the person who sent the request required a certificate from a signing
+service, the signing screen does not offer the usual LibreSign signature and
+goes straight to the signing service. When no signing service is available
+for you, LibreSign shows **The person who requested this signature asked you
+to sign with a certificate from an external signing service, which is not
+available right now. Contact them to continue.** The server enforces this
+too: it refuses the usual signature with **The person who requested this
+signature asked you to sign with a certificate from an external signing
+service.**
 
 Requests that use a signature password keep the usual LibreSign signature,
 because the signature password unlocks a certificate stored in LibreSign,
@@ -119,10 +132,41 @@ try to sign the document again; LibreSign will not send it a second time.
 Select **Check status** later, or contact the person who sent the document
 or your administrator, who can resolve the signature on the server.
 
+Ask a signer to use a signing service
+-------------------------------------
+
+When you request signatures, the dialog that adds or edits a signer asks
+**How should this person sign?** if the LibreSign experimental features are
+on and the policy that allows external signing applies to you. Choose one
+option for each signer:
+
+* **Sign using LibreSign**: the usual LibreSign signature only. This is the
+  default, and the only option for requests created before this choice
+  existed.
+* **Require a digital certificate from a signing service**: the signer can
+  only sign with a certificate held by a signing service.
+* **Let the signer choose one method**: the signer chooses between the usual
+  LibreSign signature and a signing service. Only one signature is needed.
+
+The question is not asked for observers or envelopes. LibreSign refuses to
+save **This signer cannot be asked to sign with a certificate from an
+external signing service.** when the signer cannot use a signing service: the
+experimental features or the policy are off, the document is part of an
+envelope, or the signer must share the device location. A signer who must use
+a signing service cannot get a visible signature in the PDF either; placing
+one is refused with **A signer who must sign with a certificate from an
+external signing service cannot have a visible signature.**
+
+If the experimental features or the policy are switched off later, the choice
+you saved stays and you can still edit the signer's other details. A signer
+who must use a signing service then sees that none is available; change the
+choice to **Sign using LibreSign** to let them sign.
+
 If the option does not appear
 -----------------------------
 
-The experimental features may be off, the request may not meet the
+The experimental features may be off, the person who sent the document may
+have kept you on the usual LibreSign signature, the request may not meet the
 conditions above, or no signing service is available for it. Use the usual
 LibreSign signature or contact the person who sent the document. Changing
 the page or the request address does not help: the server decides which
