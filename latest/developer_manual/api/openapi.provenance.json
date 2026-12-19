@@ -1,0 +1,12 @@
+{
+  "slug": "main",
+  "branch": "main",
+  "app_commit": "b3532f944ce5d10f779540f5733111cf0c50a589",
+  "app_version": "16.0.0-dev.4",
+  "documentation_commit": "73db10d200e20dedc6296ede110c480514174fd2",
+  "source_url": "https://github.com/LibreSign/libresign/blob/b3532f944ce5d10f779540f5733111cf0c50a589/openapi.json",
+  "openapi_sha256": "e0e4951e30d76150eec686b168359c7046d810613a8f60ae570d21acdef4240a",
+  "manifest_sha256": "ae473183ade8b1100263277c00d098085e1516057e5d68e85fcdcb4fd26533d3",
+  "nextcloud_min": 36,
+  "nextcloud_max": 36
+}
