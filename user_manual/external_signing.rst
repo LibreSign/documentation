@@ -30,8 +30,8 @@ document**, only when all of the following are true:
   and the request lets you sign with a click, or you confirm your identity
   with a code (sent by email or by a message to your phone), which includes
   guests without a Nextcloud account;
-* the request does not place a visible signature in the PDF, does not
-  require your device location and is not part of an envelope.
+* the request places at most one visible signature for you in the PDF, does
+  not require your device location and is not part of an envelope.
 
 If the person who sent the request required a certificate from a signing
 service, the signing screen does not offer the usual LibreSign signature and
@@ -46,6 +46,36 @@ service.**
 Requests that use a signature password keep the usual LibreSign signature,
 because the signature password unlocks a certificate stored in LibreSign,
 not one held by a signing service.
+
+Define your visible signature
+-----------------------------
+
+If the document has a place for your visible signature, LibreSign may ask you
+to define it before anything else. Select **Define your signature.** and
+draw, type or upload it. The signed PDF shows it as the usual LibreSign
+signature does. You can edit it until you select **Continue to sign**.
+
+The date shown in the visible signature is the moment the document was
+prepared, which can be a few minutes before you sign. The option **Save my
+signature for future documents** is not available when you use a signing
+service.
+
+If the place or the drawing changes after the document was prepared,
+LibreSign does not use the old one: it ends that attempt, and nothing is
+signed. Select **Start another attempt**. These messages also mean that
+nothing was signed:
+
+* **Your signature image could not be read. Edit your signature and try
+  again. Nothing was signed.**
+* **The place of your visible signature in this document has changed. Reload
+  the page and try again. Nothing was signed.**
+* **This document and your signature image are too large together. Use a
+  simpler signature image or ask the sender for a smaller PDF. Nothing was
+  signed.**
+* **The visible signature cannot show some characters of your name. Contact
+  the person who sent the document. Nothing was signed.**
+* **The visible signature could not be created. Contact the person who sent
+  the document. Nothing was signed.**
 
 Confirm your identity with a code
 ---------------------------------
@@ -168,10 +198,12 @@ The question is not asked for observers or envelopes. LibreSign refuses to
 save **This signer cannot be asked to sign with a certificate from an
 external signing service.** when the signer cannot use a signing service: the
 experimental features or the policy are off, the document is part of an
-envelope, or the signer must share the device location. A signer who must use
-a signing service cannot get a visible signature in the PDF either; placing
-one is refused with **A signer who must sign with a certificate from an
-external signing service cannot have a visible signature.**
+envelope, the signer must share the device location, or the signer has more
+than one visible signature in the PDF. A signer who must use a signing
+service can have one visible signature; placing a second one is refused with
+**A signer who must sign with a certificate from an external signing service
+can have only one visible signature.** A signer who may choose the method and
+has more than one can only use the usual LibreSign signature.
 
 If the experimental features or the policy are switched off later, the choice
 you saved stays and you can still edit the signer's other details. A signer

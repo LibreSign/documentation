@@ -143,8 +143,14 @@ The external signature follows the profile of the usual LibreSign signature:
   timestamp is added after the signature, and the document is not published
   without it. The server must be able to run the ``openssl`` program.
 
-The external signature does not yet add visible signature stamps or the
-footer, and it cannot publish envelopes. For that reason, signers with a visible signature element or a
+* **Visible signature:** a signer with one visible signature element gets the
+  same stamp, background and drawing as the usual signature, following the
+  signature stamp policy. The date in the stamp is the moment of the
+  preparation. The address and browser of the signer are recorded at the
+  same moment, when the policy allows collecting them.
+
+The external signature does not yet add the footer, and it cannot publish
+envelopes. Signers with more than one visible signature element or a
 required device location, and envelopes or documents inside one, are not
 offered external signing, and the server refuses it for them.
 
@@ -200,11 +206,16 @@ Troubleshooting and validation
   set. An enabled CSC integration that cannot be offered leaves the warning
   ``CSC integration cannot be offered to signers`` with its reason in the
   Nextcloud log. The signer must be signed in with the account bound to the
-  request and sign with a click, without a visible signature element, a
-  required device location or an envelope. Traditional LibreSign methods remain available.
+  request and sign with a click, with at most one visible signature
+  element, no required device location and no envelope. Traditional LibreSign
+  methods remain available.
 * **No eligible certificate:** check expiry, RSA key size, signing key
   usage, fingerprint pin and laboratory discovery response. Do not
   loosen the certificate checks simply to make the credential appear.
+* **Visible signature could not be created:** the Nextcloud log has the
+  reason, for example a stamp template that is no longer supported, or
+  ``hb-shape`` and ``fribidi`` missing on the server, which names in scripts
+  such as Arabic need. Nothing was sent to the signing service.
 * **Timestamp service not available:** the Nextcloud log has the reason. If
   the warning says that nothing was sent to the signing service, check the
   timestamp URL and that PHP can run ``openssl``. If the signature was
