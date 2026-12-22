@@ -130,9 +130,21 @@ a currently valid X.509 certificate with an **RSA public key of at least
 server chooses the profile, as for the usual LibreSign signature; the signer
 does not choose a format.
 
-The external signature does not yet add visible signature stamps, the
-signature timestamp (TSA) or DocMDP certification, and it cannot publish
-envelopes. For that reason, signers with a visible signature element or a
+The external signature follows the profile of the usual LibreSign signature:
+
+* **Certificate chain:** the chain returned by the provider is embedded.
+* **Signer name and email:** the name comes from the certificate. The email
+  comes from the certificate, from the signer's account or from the
+  invitation, in this order. The account that is logged in is only used when
+  it is the invited signer.
+* **DocMDP:** the first signature certifies the document with the level of
+  the request. Later signatures never certify.
+* **Timestamp (TSA):** when a timestamp authority is configured, a document
+  timestamp is added after the signature, and the document is not published
+  without it. The server must be able to run the ``openssl`` program.
+
+The external signature does not yet add visible signature stamps or the
+footer, and it cannot publish envelopes. For that reason, signers with a visible signature element or a
 required device location, and envelopes or documents inside one, are not
 offered external signing, and the server refuses it for them.
 
@@ -193,6 +205,16 @@ Troubleshooting and validation
 * **No eligible certificate:** check expiry, RSA key size, signing key
   usage, fingerprint pin and laboratory discovery response. Do not
   loosen the certificate checks simply to make the credential appear.
+* **Timestamp service not available:** the Nextcloud log has the reason. If
+  the warning says that nothing was sent to the signing service, check the
+  timestamp URL and that PHP can run ``openssl``. If the signature was
+  already received, it is kept: fix the service and ask the signer to select
+  **Finish signing**. If you turn the timestamp off meanwhile, the document
+  is published without one.
+* **Document that cannot be timestamped:** the structure of the PDF or of its
+  earlier signatures does not allow it. Ask for another PDF. If the timestamp
+  was turned on after the provider had signed, the attempt ends and the
+  signer may start again.
 * **HTTP 409 on administration:** refresh the instance revision and
   check for unresolved sessions; do not force deletion.
 * **Pending or uncertain:** inspect the server-side session state and

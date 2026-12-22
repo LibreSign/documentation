@@ -86,7 +86,19 @@ Choose the service and the certificate
    chosen certificate. Nothing is signed yet.
 
 The signature format is chosen by the server, as in the usual LibreSign
-signature.
+signature. The signature carries the name in your certificate and, when it is
+known, your email address: the one in the certificate, or else the one of
+your account or of your invitation.
+
+If your organization requires a certified date and time in signed documents,
+LibreSign checks this before it asks for your signature. In these cases
+nothing was signed:
+
+* **The date and time service required for this document is not available.
+  Try again later. Nothing was signed.** If it does not go away, tell the
+  person who sent the document.
+* **This document cannot receive the required date and time stamp. Ask the
+  sender for another PDF. Nothing was signed.**
 
 Sign and follow the progress
 ----------------------------
@@ -100,6 +112,10 @@ signing service once and shows the progress:
 * **Waiting for your approval** or **Waiting for an action at your signing
   service**: finish the step the service asks for, then check the status.
   The laboratory never asks for one.
+* **Finish signing** button with **Your signature was received, but the date
+  and time service is not responding. Try again in a few minutes. You do not
+  need to sign again.**: your signature is kept. Select **Finish signing**
+  later; the signing service is not asked to sign again.
 * **Document signed successfully**: the signed PDF was saved to the request
   and LibreSign opens its validation page.
 * **Signature was not approved** or **Your signing session expired**:
