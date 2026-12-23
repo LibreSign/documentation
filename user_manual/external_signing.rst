@@ -120,6 +120,15 @@ signature. The signature carries the name in your certificate and, when it is
 known, your email address: the one in the certificate, or else the one of
 your account or of your invitation.
 
+If the document should have the LibreSign footer, with the validation link,
+LibreSign adds it before the first signature. **The footer of this document
+could not be created. Contact the person who sent the document. Nothing was
+signed.** means that the document was not sent to the signing service.
+
+If the footer settings or the signers of the document change after it was
+prepared, LibreSign ends that attempt and nothing is signed. Select **Start
+another attempt**.
+
 If your organization requires a certified date and time in signed documents,
 LibreSign checks this before it asks for your signature. In these cases
 nothing was signed:

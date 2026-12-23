@@ -149,8 +149,14 @@ The external signature follows the profile of the usual LibreSign signature:
   preparation. The address and browser of the signer are recorded at the
   same moment, when the policy allows collecting them.
 
-The external signature does not yet add the footer, and it cannot publish
-envelopes. Signers with more than one visible signature element or a
+* **Footer:** the first signature adds the same footer as the usual signature,
+  following the footer policy. A document that already has a signature is not
+  changed. If the policy or the signers of the request change before the
+  signature is requested, the signer prepares the document again. Without
+  Java or PDFtk, the document is signed without the footer and the Nextcloud
+  log has a warning.
+
+The external signature cannot publish envelopes. Signers with more than one visible signature element or a
 required device location, and envelopes or documents inside one, are not
 offered external signing, and the server refuses it for them.
 
@@ -216,6 +222,13 @@ Troubleshooting and validation
   reason, for example a stamp template that is no longer supported, or
   ``hb-shape`` and ``fribidi`` missing on the server, which names in scripts
   such as Arabic need. Nothing was sent to the signing service.
+* **Footer could not be created:** the Nextcloud log has the reason, for
+  example a footer template that is no longer supported. Nothing was sent to
+  the signing service.
+* **Document too large:** external signing accepts PDF files up to 4 MiB,
+  before and after the footer is added. Adding the footer can make some PDF
+  files much larger, mainly those with compressed object streams. In that
+  case, the Nextcloud log has both sizes.
 * **Timestamp service not available:** the Nextcloud log has the reason. If
   the warning says that nothing was sent to the signing service, check the
   timestamp URL and that PHP can run ``openssl``. If the signature was
