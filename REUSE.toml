@@ -18,6 +18,7 @@ path = [
     "docker-compose.yml",
     "examples/external-email-signers/*.json",
     "examples/n8n/*.json",
+    "images/favicon.png",
     "images/logo.png",
     "requirements.txt",
     "user_manual/images/*.png",
