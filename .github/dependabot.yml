@@ -1,11 +1,25 @@
-version: 2
-updates:
-  - package-ecosystem: "github-actions"
-    directory: "/"
-    schedule:
-      interval: "weekly"
+# SPDX-FileCopyrightText: 2026 LibreCode coop and contributors
+# SPDX-License-Identifier: CC-BY-3.0
 
-  - package-ecosystem: "pip"
-    directory: "/"
+version: 2
+
+multi-ecosystem-groups:
+  all-dependencies:
     schedule:
-      interval: "weekly"
+      interval: daily
+
+updates:
+  - package-ecosystem: pip
+    directory: /
+    patterns: ["*"]
+    multi-ecosystem-group: all-dependencies
+
+  - package-ecosystem: github-actions
+    directory: /
+    patterns: ["*"]
+    multi-ecosystem-group: all-dependencies
+
+  - package-ecosystem: docker
+    directory: /.docker/sphinx
+    patterns: ["*"]
+    multi-ecosystem-group: all-dependencies
